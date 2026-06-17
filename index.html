@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FDF8E7" />
+  <title>LurKul</title>
+
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:       '#FDF8E7',
+            darkGreen:   '#537B42',
+            lightGreen:  '#8BC273',
+            darkCoral:   '#B86868',
+            lightCoral:  '#DF8686',
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'ui-serif', 'Georgia', 'serif'],
+            body:    ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(83,123,66,0.25)',
+            card: '0 20px 50px -15px rgba(184,104,104,0.35)',
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Egna CSS-tillägg -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream text-darkGreen font-body min-h-screen overflow-x-hidden select-none">
+
+  <!-- ====== Toppbar med meatball-meny ====== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-cream/80 backdrop-blur-md">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+      <button id="brandBtn" class="flex items-center gap-2 group" aria-label="Till startsidan">
+        <span class="w-8 h-8 rounded-full bg-darkGreen grid place-items-center shadow-soft">
+          <span class="w-3 h-3 rounded-full bg-lightCoral"></span>
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-darkGreen group-active:scale-95 transition-transform">LurKul</span>
+      </button>
+
+      <!-- Meatball-meny -->
+      <div class="relative">
+        <button id="meatballBtn"
+                class="w-11 h-11 grid place-items-center rounded-full hover:bg-darkGreen/10 active:bg-darkGreen/20 transition-colors"
+                aria-haspopup="true" aria-expanded="false" aria-label="Meny">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-darkGreen">
+            <circle cx="12" cy="5"  r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
+          </svg>
+        </button>
+        <div id="meatballMenu"
+             class="hidden absolute right-0 mt-2 w-56 bg-cream border border-darkGreen/15 rounded-2xl shadow-card overflow-hidden origin-top-right transition transform">
+          <button data-nav="home"     class="meat-item">Hem</button>
+          <button data-nav="xy"       class="meat-item">X &amp; Y</button>
+          <button data-nav="moa"      class="meat-item">Med andra ord</button>
+          <button data-nav="song"     class="meat-item">Sjung ordet</button>
+          <button data-nav="pek"      class="meat-item">Pest eller kolera</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Vy-container ====== -->
+  <main id="app" class="pt-20 pb-10 max-w-md mx-auto px-5">
+
+    <!-- ====== Landningssida ====== -->
+    <section id="view-home" class="view active">
+      <div class="text-center mt-10">
+        <p class="uppercase tracking-[0.3em] text-darkGreen/60 text-xs mb-3">En spelsamling</p>
+        <h1 class="font-display font-black text-6xl leading-none text-darkGreen">
+          Lur<span class="text-darkCoral">Kul</span>
+        </h1>
+        <p class="mt-5 text-darkGreen/70 max-w-xs mx-auto">
+          Snabba lekar för bilen, middagen eller festen. Enkla regler och massa skratt.
+        </p>
+      </div>
+
+      <!-- Dropdown "Välj spel" -->
+      <div class="mt-12 relative">
+        <button id="chooseGameBtn"
+                class="w-full h-14 rounded-2xl bg-darkGreen text-cream font-semibold text-lg shadow-soft flex items-center justify-center gap-3 active:scale-[0.98] transition-transform"
+                aria-haspopup="listbox" aria-expanded="false">
+          <span>Välj spel</span>
+          <svg id="chooseGameChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 transition-transform">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="chooseGameMenu"
+             class="hidden mt-3 rounded-2xl bg-cream border border-darkGreen/15 shadow-card overflow-hidden">
+          <button data-nav="xy" class="drop-item">
+            <span class="drop-dot bg-lightGreen"></span>
+            <span class="flex-1 text-left">
+              <span class="block font-semibold">X &amp; Y</span>
+              <span class="block text-sm text-darkGreen/60">Något man kan säga när man…</span>
+            </span>
+          </button>
+          <div class="h-px bg-darkGreen/10"></div>
+          <button data-nav="moa" class="drop-item">
+            <span class="drop-dot bg-lightCoral"></span>
+            <span class="flex-1 text-left">
+              <span class="block font-semibold">Med andra ord</span>
+              <span class="block text-sm text-darkGreen/60">Förklara ordet på en minut</span>
+            </span>
+          </button>
+          <div class="h-px bg-darkGreen/10"></div>
+          <button data-nav="song" class="drop-item">
+            <span class="drop-dot bg-darkGreen"></span>
+            <span class="flex-1 text-left">
+              <span class="block font-semibold">Sjung ordet</span>
+              <span class="block text-sm text-darkGreen/60">Sjung en låt med ordet i</span>
+            </span>
+          </button>
+          <div class="h-px bg-darkGreen/10"></div>
+          <button data-nav="pek" class="drop-item">
+            <span class="drop-dot bg-darkCoral"></span>
+            <span class="flex-1 text-left">
+              <span class="block font-semibold">Pest eller kolera</span>
+              <span class="block text-sm text-darkGreen/60">Välj mellan två onda alternativ</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Liten dekor -->
+      <div class="mt-16 grid grid-cols-3 gap-3 opacity-90">
+        <div class="h-2 rounded-full bg-darkGreen"></div>
+        <div class="h-2 rounded-full bg-lightGreen"></div>
+        <div class="h-2 rounded-full bg-lightCoral"></div>
+      </div>
+    </section>
+
+    <!-- ====== Spel 1: X & Y ====== -->
+    <section id="view-xy" class="view hidden">
+      <!-- Startskärm -->
+      <div id="xy-start" class="text-center mt-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-lightGreen/30 text-darkGreen text-xs font-semibold uppercase tracking-wider">Spel 1</span>
+        <h2 class="font-display font-black text-5xl mt-4 text-darkGreen">X &amp; Y</h2>
+        <p class="mt-4 text-darkGreen/70 max-w-xs mx-auto">
+          Hitta något man kan säga både i situation X… och i situation Y. Ju mer obekvämt, desto roligare.
+        </p>
+        <button id="xy-startBtn"
+                class="mt-10 w-full h-14 rounded-2xl bg-darkGreen text-cream font-semibold text-lg shadow-soft active:scale-[0.98] transition-transform">
+          Börja spela
+        </button>
+      </div>
+
+      <!-- Spelområde -->
+      <div id="xy-play" class="hidden mt-6">
+        <p class="text-center text-darkGreen/60 text-sm mb-4">Tryck på kortet för att se den andra situationen</p>
+
+        <div id="xy-card"
+             class="relative h-80 rounded-3xl shadow-card cursor-pointer overflow-hidden transition-all duration-300"
+             role="button" tabindex="0" aria-label="Tryck för att se den andra situationen">
+          <div id="xy-cardInner" class="absolute inset-0 px-6 pt-7 pb-12 flex flex-col justify-center items-center text-center">
+            <p class="uppercase tracking-widest text-xs opacity-70 mb-4" id="xy-cardLabel">Något man kan säga…</p>
+            <p class="font-display text-2xl leading-snug font-bold" id="xy-cardText">…</p>
+          </div>
+          <p class="absolute bottom-4 left-0 right-0 text-center text-cream/70 text-xs px-6 pointer-events-none">
+            Hitta en replik som funkar i BÅDA situationerna!
+          </p>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between text-sm text-darkGreen/70">
+          <span id="xy-counter">Par 1</span>
+          <button id="xy-next" class="px-4 py-2 rounded-full bg-darkGreen/10 hover:bg-darkGreen/20 active:scale-95 transition">
+            Nästa par →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Spel 2: Med andra ord ====== -->
+    <section id="view-moa" class="view hidden">
+      <!-- Startskärm -->
+      <div id="moa-start" class="text-center mt-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-lightCoral/30 text-darkCoral text-xs font-semibold uppercase tracking-wider">Spel 2</span>
+        <h2 class="font-display font-black text-5xl mt-4 text-darkGreen">Med andra ord</h2>
+        <p class="mt-4 text-darkGreen/70 max-w-xs mx-auto">
+          Förklara ordet utan att säga det. Tryck på skärmen för att hoppa till nästa ord. Du har 1 minut.
+        </p>
+        <button id="moa-startBtn"
+                class="mt-10 w-full h-14 rounded-2xl bg-darkCoral text-cream font-semibold text-lg shadow-soft active:scale-[0.98] transition-transform">
+          Börja spelet
+        </button>
+      </div>
+
+      <!-- Spelområde -->
+      <div id="moa-play" class="hidden mt-4">
+        <div class="flex items-center justify-between mb-4">
+          <div class="text-sm text-darkGreen/70 flex items-center gap-3">
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-darkGreen"></span>
+              Rätt: <span id="moa-right" class="font-bold text-darkGreen">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-darkCoral"></span>
+              Skip: <span id="moa-skip" class="font-bold text-darkCoral">0</span>
+            </span>
+          </div>
+          <div id="moa-timer" class="font-display font-bold text-3xl text-darkGreen tabular-nums">01:00</div>
+        </div>
+
+        <!-- Timer bar -->
+        <div class="h-2 rounded-full bg-darkGreen/10 overflow-hidden">
+          <div id="moa-bar" class="h-full bg-darkCoral transition-[width] duration-1000 ease-linear" style="width:100%"></div>
+        </div>
+
+        <!-- Swipe-zon -->
+        <div class="relative mt-5 h-80 select-none flex items-center justify-center">
+          <!-- Upp-indikator (rätt) -->
+          <div id="moa-hintUp"
+               class="absolute inset-x-0 top-0 h-10 grid place-items-center text-darkGreen/40 text-xs uppercase tracking-widest pointer-events-none transition-opacity">
+            ▲ Svep upp = Rätt
+          </div>
+          <!-- Ner-indikator (skip) -->
+          <div id="moa-hintDown"
+               class="absolute inset-x-0 bottom-0 h-10 grid place-items-center text-darkCoral/40 text-xs uppercase tracking-widest pointer-events-none transition-opacity">
+            ▼ Svep ner = Skip
+          </div>
+
+          <div id="moa-card"
+               class="relative w-full h-64 rounded-3xl shadow-card bg-darkCoral text-cream grid place-items-center p-6 cursor-grab active:cursor-grabbing touch-none"
+               role="button" tabindex="0" aria-label="Svep upp för rätt, ner för skip">
+            <p id="moa-word" class="font-display font-black text-5xl text-center leading-tight pointer-events-none">…</p>
+            <!-- Färg-overlay som visar swipe-riktning -->
+            <div id="moa-overlay" class="absolute inset-0 rounded-3xl opacity-0 pointer-events-none grid place-items-center transition-opacity">
+              <span id="moa-overlayIcon" class="text-7xl font-black"></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center mt-4 text-sm text-darkGreen/60">Svep <span class="text-darkGreen font-semibold">upp</span> om rätt, <span class="text-darkCoral font-semibold">ner</span> för att hoppa över</p>
+      </div>
+
+      <!-- Slutskärm -->
+      <div id="moa-end" class="hidden text-center mt-10">
+        <div id="buzzer" class="mx-auto w-28 h-28 rounded-full bg-darkCoral grid place-items-center shadow-card animate-buzz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FDF8E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-14 h-14">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          </svg>
+        </div>
+        <h3 class="font-display font-black text-4xl mt-6 text-darkGreen">Tiden är ute!</h3>
+        <p class="mt-2 text-darkGreen/70">Du gissade rätt på <span id="moa-finalRight" class="font-bold text-darkGreen">0</span> ord.</p>
+        <p class="text-darkGreen/60 text-sm">(Skip: <span id="moa-finalSkip" class="font-semibold text-darkCoral">0</span>)</p>
+
+        <button id="moa-again" class="mt-8 w-full h-14 rounded-2xl bg-darkGreen text-cream font-semibold text-lg shadow-soft active:scale-[0.98] transition-transform">
+          Spela igen
+        </button>
+        <button id="moa-quit" class="mt-3 w-full h-14 rounded-2xl border-2 border-darkCoral text-darkCoral font-semibold text-lg active:scale-[0.98] transition-transform">
+          Avsluta spel
+        </button>
+      </div>
+    </section>
+
+    <!-- ====== Spel 4: Pest eller kolera ====== -->
+    <section id="view-pek" class="view hidden">
+      <!-- Startskärm -->
+      <div id="pek-start" class="text-center mt-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-darkCoral/20 text-darkCoral text-xs font-semibold uppercase tracking-wider">Spel 4</span>
+        <h2 class="font-display font-black text-5xl mt-4 text-darkGreen">Pest eller kolera</h2>
+        <p class="mt-4 text-darkGreen/70 max-w-xs mx-auto">
+          Två otrevliga alternativ visas. Vad väljer du — och varför? Tryck på kortet för att växla mellan alternativen.
+        </p>
+        <button id="pek-startBtn"
+                class="mt-10 w-full h-14 rounded-2xl bg-darkCoral text-cream font-semibold text-lg shadow-soft active:scale-[0.98] transition-transform">
+          Börja spela
+        </button>
+      </div>
+
+      <!-- Spelområde -->
+      <div id="pek-play" class="hidden mt-6">
+        <p class="text-center text-darkGreen/60 text-sm mb-4">Tryck på kortet för att växla mellan Alternativ A och B</p>
+
+        <div id="pek-card"
+             class="relative h-80 rounded-3xl shadow-card cursor-pointer overflow-hidden transition-all duration-300"
+             role="button" tabindex="0" aria-label="Tryck för att växla alternativ">
+          <div id="pek-cardInner" class="absolute inset-0 p-6 flex flex-col justify-center items-center text-center">
+            <p class="uppercase tracking-widest text-xs opacity-70 mb-4" id="pek-cardLabel">Alternativ A</p>
+            <p class="font-display text-3xl leading-tight font-bold" id="pek-cardText">…</p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between text-sm text-darkGreen/70">
+          <span id="pek-counter">Par 1</span>
+          <button id="pek-next" class="px-4 py-2 rounded-full bg-darkCoral/15 hover:bg-darkCoral/25 active:scale-95 transition text-darkCoral font-semibold">
+            Nästa par →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Spel 3: Sjung ordet ====== -->
+    <section id="view-song" class="view hidden">
+      <!-- Startskärm -->
+      <div id="song-start" class="text-center mt-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-darkGreen/15 text-darkGreen text-xs font-semibold uppercase tracking-wider">Spel 3</span>
+        <h2 class="font-display font-black text-5xl mt-4 text-darkGreen">Sjung ordet</h2>
+        <p class="mt-4 text-darkGreen/70 max-w-xs mx-auto">
+          Ett ord visas. Den som först kommer på en låt som innehåller ordet — och sjunger en strof — vinner rundan. Bestäm själva när någon fått poäng.
+        </p>
+        <button id="song-startBtn"
+                class="mt-10 w-full h-14 rounded-2xl bg-darkGreen text-cream font-semibold text-lg shadow-soft active:scale-[0.98] transition-transform">
+          Börja spela
+        </button>
+      </div>
+
+      <!-- Spelområde -->
+      <div id="song-play" class="hidden mt-6">
+        <div class="flex items-center justify-between mb-4 text-sm text-darkGreen/70">
+          <span>Runda <span id="song-count" class="font-bold text-darkGreen">1</span></span>
+          <button id="song-end" class="px-4 py-2 rounded-full bg-darkGreen/10 hover:bg-darkGreen/20 active:scale-95 transition">
+            Avsluta
+          </button>
+        </div>
+
+        <div id="song-card"
+             class="relative h-80 rounded-3xl shadow-card bg-darkGreen text-cream grid place-items-center p-6 cursor-pointer active:scale-[0.99] transition overflow-hidden"
+             role="button" tabindex="0" aria-label="Tryck för nästa ord">
+          <p class="absolute top-5 left-0 right-0 text-center uppercase tracking-widest text-xs opacity-60">Sjung en låt med ordet</p>
+          <p id="song-word" class="font-display font-black text-6xl text-center leading-tight">…</p>
+          <p class="absolute bottom-5 left-0 right-0 text-center text-cream/70 text-sm">Tryck för nästa ord →</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/games/xy.js"></script>
+  <script src="js/games/medAndraOrd.js"></script>
+  <script src="js/games/sjungOrdet.js"></script>
+  <script src="js/games/pestEllerKolera.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
